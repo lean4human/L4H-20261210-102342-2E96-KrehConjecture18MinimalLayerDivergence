@@ -24,6 +24,30 @@
           "value": "这一猜想问的是，若移去首层极小元后极小元个数增加，继续逐层移去极小元所得的层大小是否必然趋于无穷。"
         }
       },
+      "review": {
+        "boundary_cases": "Subsequence permits reflexivity, the recursion starts at zero, strict initial growth excludes equality, and k=N is included in the bound. Minimal sets are finite according to §1, avoiding the infinite-set convention of ncard.",
+        "correspondence": {
+          "conclusion": "The layer sizes tend to positive infinity, i.e. for every natural lower bound B there is an index N such that every index k at least N has layer size at least B.",
+          "correspondence": "The frozen README statement, assumptions and target align with paper pp. 1–2 and 14. The seven exact substring anchors cover digit order and conventions, minimality, recursion, cardinality, growth hypotheses and all divergence quantifiers.",
+          "definitions": "Paper §1 defines the positive-decimal subsequence relation and minimal sets, including their finiteness. Definition 16 defines δ^0=M, successive removals, η^k as minimal-layer cardinality and η=η^1. The four target functions encode these operations.",
+          "hypotheses": "The target covers precisely infinite positive integer sets M with η^0(M)<η^1(M), the complementary strict condition to the weak inequality in the first sentence.",
+          "reviewer": "site-review-FfNkzkd-lyWt5JBe-jQ3jxa-XqdEki3h8alTrll06b4",
+          "scope": "The registration covers the second sentence of Conjecture 18, posed in 2015. The first sentence asks about countability of a separate family of infinite sets with weak decrease and has a companion result. The later divergence refutation is credited separately.",
+          "source_statement": "Kreh 2015, §5 p. 14, Conjecture 18 second sentence: “For all other sets we have” divergence of η^n(M) to infinity. The first sentence establishes the reference domain of infinite positive sets and η(M) ≤ η^0(M)."
+        },
+        "dependencies": "Target imports Mathlib.Data.Nat.Digits.Defs and Mathlib.Data.Set.Card. The definitions use list Sublist, set comprehension, set difference, natural recursion and Set.ncard. The paper’s finite-antichain fact supports cardinality semantics.",
+        "domains": "Kreh’s N excludes 0, and the target explicitly requires positivity for each member of Set ℕ. Layer indices, bounds and thresholds are all nonnegative integers.",
+        "evidence": {
+          "audit_sha256": "9e70b8bf8fbaaf06d6c3ae05c90be343dd873ca3afbf90974984e5de731c94ab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7a83bbe1e6f72b2350465953ec79b394272e7d5f568ad21d3ddd215018330c4b"
+        },
+        "nonvacuity": "The fixed upstream witness is an infinite positive set whose layer sizes are 1,2,1,1,..., satisfying the initial-growth hypothesis and showing why the asserted eventual divergence fails.",
+        "preparer": "site-publication-b669c270a762de9d41ecd4fc795ff03493a48980",
+        "reviewer": "site-review-FfNkzkd-lyWt5JBe-jQ3jxa-XqdEki3h8alTrll06b4",
+        "source_sha256": "1ac3efad926e7b6a6e73afceedbf078a2acc5b892e6dc3b2065f798bd64d0989",
+        "target_digest": "9e778ab839f7d75e17821942d5a8d6b51b403adf794ab94e5708b6436c2a31db"
+      },
       "source": {
         "authors": [
           "Martin Kreh"
@@ -34,7 +58,7 @@
         "revision": "b669c270a762de9d41ecd4fc795ff03493a48980",
         "sha256": "1ac3efad926e7b6a6e73afceedbf078a2acc5b892e6dc3b2065f798bd64d0989"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9e778ab839f7d75e17821942d5a8d6b51b403adf794ab94e5708b6436c2a31db"
     }
   }
