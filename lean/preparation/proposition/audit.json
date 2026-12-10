@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equality is admitted by reflexivity and digit order is preserved even when a proper subsequence is taken.",
+      "clause": "decimal-subsequence",
+      "conclusion": "The relation a to b expresses exactly the possibility of obtaining the digits of a by deletion from b.",
+      "definitions": "Reversing Nat.digits 10 puts each list in printed digit order. List.Sublist is the subsequence relation.",
+      "dependencies": "Mathlib.Data.Nat.Digits.Defs provides decimal digits and ordinary list Sublist is used on the two lists.",
+      "hypotheses": "Paper §1 defines N to exclude zero. The target requires all members of M and consequently its remainders to be positive.",
+      "nonvacuity": "Equal positive digits and proper decimal subsequences both satisfy the relation, so it is a substantive comparison.",
+      "quantifiers": "All pairs of positive integers are eligible for comparison, with arbitrary decimal lengths.",
+      "scope_and_credit": "Kreh §1 pp. 1–2 defines this notation following the setting introduced by Shallit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero deleted digits gives equality. Internal and trailing zeros in a positive integer are retained in its digit list.",
+      "clause": "decimal-conventions",
+      "conclusion": "The represented relation allows exactly the order-preserving deletion convention in the frozen assumptions.",
+      "definitions": "Nat.digits 10 supplies the standard decimal expansion, and reversal and Sublist preserve printed order.",
+      "dependencies": "The comparison needs only standard digit lists, reversal and the sublist predicate from Mathlib and Lean.",
+      "hypotheses": "All compared elements lie in the positive set M or its subsets, so the conventional expansion has no leading zero.",
+      "nonvacuity": "Standard positive integer decimal expansions exist and Sublist admits both identical lists and proper sublists.",
+      "quantifiers": "The digit convention applies uniformly to all members compared at every layer of any admissible set.",
+      "scope_and_credit": "These conventions implement Kreh’s original subsequence relation in §1, printed pages 1–2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reflexive comparison with a itself is allowed, and the empty set has an empty minimal set.",
+      "clause": "minimal-set",
+      "conclusion": "The set comprehension selects exactly the elements minimal under the decimal-subsequence relation, with b compared to a.",
+      "definitions": "Membership of a is conjoined with the condition that b subsequence a for b in the set implies b = a.",
+      "dependencies": "The definition uses the previously defined krehDigitSubseq, ordinary set membership and implication.",
+      "hypotheses": "The manuscript specifies sets of positive numbers. Recursively removing members of M preserves positivity.",
+      "nonvacuity": "The original source states that the minimal sets are finite because minimal elements are pairwise incomparable.",
+      "quantifiers": "For every candidate a in the current set, all b in that same set are universally tested.",
+      "scope_and_credit": "This is the original definition of S(M) in Kreh §1 p. 2, paper text lines 54–58.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero index returns the original set. Removing a minimal set from an empty remainder leaves it empty.",
+      "clause": "peel-recursion",
+      "conclusion": "The recursive equation is Definition 16 on p. 14, where δ(δ^k(M)) means the same set difference.",
+      "definitions": "The zero remainder is M itself and each successor is the previous remainder minus its entire minimal set.",
+      "dependencies": "This natural recursion depends on krehMinimal and the standard set difference operation.",
+      "hypotheses": "The set M consists of positive integers. Taking set differences keeps every remainder inside M.",
+      "nonvacuity": "Every finite number of removals from an infinite positive set leaves an infinite remainder because each removed minimal set is finite.",
+      "quantifiers": "The recursion is specified for every layer index k in the nonnegative integers, for an arbitrary starting M.",
+      "scope_and_credit": "Kreh Definition 16 p. 14 supplies the peeling operation used by both sentences of Conjecture 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Set.ncard returns zero for infinite sets, but the positive-set minimal layer is always finite by the paper’s finiteness fact.",
+      "clause": "layer-size",
+      "conclusion": "The natural number returned by krehEta M k is η^k(M), the size of the current minimal layer.",
+      "definitions": "Set.ncard of krehMinimal (krehPeel M k) acts as the natural finite cardinality in Definition 16.",
+      "dependencies": "Mathlib.Data.Set.Card supplies Set.ncard. The two prior target definitions encode the set to be counted.",
+      "hypotheses": "Kreh §1 pp. 1–2 states that incomparable sets of digit strings are finite, and minimal sets are pairwise incomparable.",
+      "nonvacuity": "The original Example 17 supplies concrete finite layer sizes, and the registered upstream witness has layer sizes one and two initially.",
+      "quantifiers": "For each index k the cardinality of its current minimal set is measured, with no finite bound on k.",
+      "scope_and_credit": "The counted quantity is η^k(M) in Kreh Definition 16, with η(M) defined as η^1(M).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite M, sets containing zero, and sets with equal or decreasing first two layer sizes are outside this sentence’s domain.",
+      "clause": "growth-hypotheses",
+      "conclusion": "For all other sets in Conjecture 18 refers to all infinite positive sets outside the preceding weak-decrease condition.",
+      "definitions": "The paper’s N excludes zero and η(M) is η^1(M), so the complement of η(M) ≤ η^0(M) is η^0(M)<η^1(M).",
+      "dependencies": "The premise uses Set.Infinite, per-member natural positivity and the already defined krehEta at indices zero and one.",
+      "hypotheses": "The three Lean premises encode positive members, an infinite set and the strictly larger second layer, as specified in the frozen assumptions.",
+      "nonvacuity": "The registered upstream witness is infinite and positive with first two layer sizes one and two, so the condition is satisfiable.",
+      "quantifiers": "Every set M of natural numbers is covered if it satisfies the positive-member, infinitude and strict increase premises.",
+      "scope_and_credit": "This is Kreh’s second sentence of Conjecture 18 p. 14. The countability sentence is a distinct subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index k=N is included. B and N may be zero, and natural bounds suffice to express all finite real lower bounds.",
+      "clause": "divergence",
+      "conclusion": "The inequality B ≤ krehEta M k exactly states the eventual lower bound required by the divergence sentence on p. 14.",
+      "definitions": "For a natural-valued sequence, eventual satisfaction of every natural lower bound is equivalent to tendency to positive infinity.",
+      "dependencies": "This clause uses krehEta and standard natural-number quantifiers and order, with the threshold allowed to depend on M and B.",
+      "hypotheses": "The assertion applies after the positivity, infinitude and strict initial-growth premises, and imposes no further restrictions on M.",
+      "nonvacuity": "The strict-growth hypotheses have a registered infinite positive witness. Its fixed upstream theorem refutes the eventual bound at B=2.",
+      "quantifiers": "For every B there exists N, then every k at least N satisfies the lower bound, within the outer universal M.",
+      "scope_and_credit": "Kreh proposed this assertion in 2015, and TrureTuring’s later fixed Lean declaration gives its negation. The countability claim is excluded from this target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7a83bbe1e6f72b2350465953ec79b394272e7d5f568ad21d3ddd215018330c4b",
+  "repository": "lean4human/L4H-20261210-102342-2E96-KrehConjecture18MinimalLayerDivergence",
+  "reviewer_operation": "site-review-FfNkzkd-lyWt5JBe-jQ3jxa-XqdEki3h8alTrll06b4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independent review compared the actual decoded publication request, both language versions, frozen README and Target to Kreh’s paper §1 pp. 1–2 and §5 Definition 16 and Conjecture 18 p. 14. Every definition and condition is covered by an exact source substring and matching Lean fragment. The selected assertion is the entire second sentence, including the domain of infinite positive sets, the complementary strict growth condition and all eventual-bound quantifiers. The first sentence is separately recorded as a countability subquestion. The source does not solve this divergence sentence. The pinned TrureTuring result is a later refutation of precisely the same definitionally identical claim.",
+  "source_digest": "1ac3efad926e7b6a6e73afceedbf078a2acc5b892e6dc3b2065f798bd64d0989",
+  "target_id": "proposition"
+}

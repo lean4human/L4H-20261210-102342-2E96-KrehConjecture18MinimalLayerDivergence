@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $a$ and $b$, write $a\\triangleright b$ if the usual decimal expansion of $a$ is a subsequence of that of $b$.",
+      "id": "decimal-subsequence",
+      "lean_fragment": "def krehDigitSubseq (a b : ℕ) : Prop :=\n  ((Nat.digits 10 a).reverse).Sublist ((Nat.digits 10 b).reverse)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Decimal expansions use no leading zeros, and a subsequence may delete zero or more digits without changing their order.",
+      "id": "decimal-conventions",
+      "lean_fragment": "((Nat.digits 10 a).reverse).Sublist ((Nat.digits 10 b).reverse)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a set $A$ of positive integers, let $S(A)$ consist of those $a\\in A$ such that every $b\\in A$ with $b\\triangleright a$ equals $a$.",
+      "id": "minimal-set",
+      "lean_fragment": "def krehMinimal (M : Set ℕ) : Set ℕ :=\n  {a | a ∈ M ∧ ∀ b ∈ M, krehDigitSubseq b a → b = a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a set $M$ of positive integers, put $\\delta^0(M)=M$ and $\\delta^{k+1}(M)=\\delta^k(M)\\setminus S(\\delta^k(M))$ for each nonnegative integer $k$.",
+      "id": "peel-recursion",
+      "lean_fragment": "def krehPeel (M : Set ℕ) : ℕ → Set ℕ\n  | 0 => M\n  | k + 1 => krehPeel M k \\ krehMinimal (krehPeel M k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $\\eta^k(M)=\\lvert S(\\delta^k(M))\\rvert$.",
+      "id": "layer-size",
+      "lean_fragment": "noncomputable def krehEta (M : Set ℕ) (k : ℕ) : ℕ :=\n  (krehMinimal (krehPeel M k)).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $M$ is an infinite subset of $\\mathbb{Z}_{>0}$. Its first two minimal layer sizes satisfy $\\eta^0(M)<\\eta^1(M)$.",
+      "id": "growth-hypotheses",
+      "lean_fragment": "∀ M : Set ℕ, (∀ n ∈ M, 0 < n) → M.Infinite → krehEta M 0 < krehEta M 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every infinite $M$ with $\\eta^0(M)<\\eta^1(M)$, the layer sizes $\\eta^k(M)$ tend to $+\\infty$ as $k\\to\\infty$? That is, for every integer $B\\ge 0$, does there exist an integer $N\\ge 0$ such that $\\eta^k(M)\\ge B$ for every integer $k\\ge N$?",
+      "id": "divergence",
+      "lean_fragment": "∀ B : ℕ, ∃ N : ℕ, ∀ k : ℕ, N ≤ k → B ≤ krehEta M k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b669c270a762de9d41ecd4fc795ff03493a48980",
+  "reading": {
+    "en": {
+      "contribution": "The formalization makes explicit the decimal subsequence relation, minimal elements, repeated removal and natural cardinality, and registers the entire divergence sentence as a universal eventual-lower-bound proposition.",
+      "credit": "Martin Kreh, Minimal Sets, Journal of Integer Sequences 18 (2015), Article 15.5.3, Definition 16 and Conjecture 18 second sentence, printed and PDF page 14. Kreh credits Shallit for the background problem. TrureTuring supplies the independently recorded Lean refutation at revision 1161e97e2525bf5f234321685d4420c8c52f30a4, D5.S1.Digit.KrehMinimalSetLayerGrowthRefutation.result.",
+      "motivation": "Kreh studies minimal subsets under decimal subsequence order and asks whether an increase in the first two minimal-layer sizes forces their eventual divergence.",
+      "statement": "For positive integers $a$ and $b$, write $a\\triangleright b$ if the usual decimal expansion of $a$ is a subsequence of that of $b$. For a set $A$ of positive integers, let $S(A)$ consist of those $a\\in A$ such that every $b\\in A$ with $b\\triangleright a$ equals $a$.\n\nFor a set $M$ of positive integers, put $\\delta^0(M)=M$ and $\\delta^{k+1}(M)=\\delta^k(M)\\setminus S(\\delta^k(M))$ for each nonnegative integer $k$. Define $\\eta^k(M)=\\lvert S(\\delta^k(M))\\rvert$.\n\nIs it true that for every infinite $M$ with $\\eta^0(M)<\\eta^1(M)$, the layer sizes $\\eta^k(M)$ tend to $+\\infty$ as $k\\to\\infty$? That is, for every integer $B\\ge 0$, does there exist an integer $N\\ge 0$ such that $\\eta^k(M)\\ge B$ for every integer $k\\ge N$?",
+      "title": "Kreh’s Conjecture 18 on divergence of minimal layer sizes"
+    },
+    "zh": {
+      "contribution": "本形式化明确十进制数字子序列、极小元、逐层移除和自然数基数的定义，将猜想 18 的发散句完整表述为对正整数无限集成立的带前提的最终下界命题。",
+      "credit": "Martin Kreh 于 2015 年在《Minimal Sets》（Journal of Integer Sequences 18，文章 15.5.3）第 5 节定义 16 和猜想 18 第二句（印刷及 PDF 第 14 页）提出本猜想，相关十进制子序列问题背景归于 Shallit。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 D5.S1.Digit.KrehMinimalSetLayerGrowthRefutation.result 给出该发散命题的 Lean 否证。",
+      "motivation": "Kreh 研究十进制数字子序列偏序下的极小集，猜想 18 询问首两层的极小元个数出现严格增长，是否必然导致此后极小层大小趋于正无穷。",
+      "statement": "对正整数 $a$ 和 $b$，若 $a$ 的通常十进制展开是 $b$ 的十进制展开的子序列，记作 $a\\triangleright b$。对正整数集合 $A$，令 $S(A)$ 为 $A$ 的极小元集，即由满足下述条件的 $a\\in A$ 组成：只要 $b\\in A$ 且 $b\\triangleright a$，就有 $b=a$。\n\n对正整数集合 $M$，令 $\\delta^0(M)=M$，并对每个非负整数 $k$ 定义 $\\delta^{k+1}(M)=\\delta^k(M)\\setminus S(\\delta^k(M))$。记 $\\eta^k(M)=\\lvert S(\\delta^k(M))\\rvert$。\n\n是否对每个满足 $\\eta^0(M)<\\eta^1(M)$ 的无限集 $M$，当 $k\\to\\infty$ 时，极小层大小 $\\eta^k(M)$ 都趋于 $+\\infty$？也就是说，对每个整数 $B\\ge 0$，是否都存在整数 $N\\ge 0$，使得每个整数 $k\\ge N$ 都满足 $\\eta^k(M)\\ge B$？",
+      "title": "Kreh 猜想 18：极小层大小的发散"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-102342-2E96-KrehConjecture18MinimalLayerDivergence",
+  "review_scope": {
+    "boundary_cases": "Subsequence permits reflexivity, the recursion starts at zero, strict initial growth excludes equality, and k=N is included in the bound. Minimal sets are finite according to §1, avoiding the infinite-set convention of ncard.",
+    "correspondence": {
+      "conclusion": "The layer sizes tend to positive infinity, i.e. for every natural lower bound B there is an index N such that every index k at least N has layer size at least B.",
+      "correspondence": "The frozen README statement, assumptions and target align with paper pp. 1–2 and 14. The seven exact substring anchors cover digit order and conventions, minimality, recursion, cardinality, growth hypotheses and all divergence quantifiers.",
+      "definitions": "Paper §1 defines the positive-decimal subsequence relation and minimal sets, including their finiteness. Definition 16 defines δ^0=M, successive removals, η^k as minimal-layer cardinality and η=η^1. The four target functions encode these operations.",
+      "hypotheses": "The target covers precisely infinite positive integer sets M with η^0(M)<η^1(M), the complementary strict condition to the weak inequality in the first sentence.",
+      "reviewer": "site-review-FfNkzkd-lyWt5JBe-jQ3jxa-XqdEki3h8alTrll06b4",
+      "scope": "The registration covers the second sentence of Conjecture 18, posed in 2015. The first sentence asks about countability of a separate family of infinite sets with weak decrease and has a companion result. The later divergence refutation is credited separately.",
+      "source_statement": "Kreh 2015, §5 p. 14, Conjecture 18 second sentence: “For all other sets we have” divergence of η^n(M) to infinity. The first sentence establishes the reference domain of infinite positive sets and η(M) ≤ η^0(M)."
+    },
+    "dependencies": "Target imports Mathlib.Data.Nat.Digits.Defs and Mathlib.Data.Set.Card. The definitions use list Sublist, set comprehension, set difference, natural recursion and Set.ncard. The paper’s finite-antichain fact supports cardinality semantics.",
+    "domains": "Kreh’s N excludes 0, and the target explicitly requires positivity for each member of Set ℕ. Layer indices, bounds and thresholds are all nonnegative integers.",
+    "nonvacuity": "The fixed upstream witness is an infinite positive set whose layer sizes are 1,2,1,1,..., satisfying the initial-growth hypothesis and showing why the asserted eventual divergence fails.",
+    "preparer": "site-publication-b669c270a762de9d41ecd4fc795ff03493a48980",
+    "reviewer": "site-review-FfNkzkd-lyWt5JBe-jQ3jxa-XqdEki3h8alTrll06b4",
+    "source_sha256": "1ac3efad926e7b6a6e73afceedbf078a2acc5b892e6dc3b2065f798bd64d0989",
+    "target_digest": "9e778ab839f7d75e17821942d5a8d6b51b403adf794ab94e5708b6436c2a31db"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Martin Kreh"
+    ],
+    "locator": "§5, Conjecture 18, second sentence, printed and PDF p. 14. Definition 16 is on the same page.",
+    "path": "README.md",
+    "prior_credit": "TrureTuring gives a Lean refutation of the second sentence of Conjecture 18 at the cited revision. The infinite positive witness has minimal layer sizes 1 and 2 followed by 1 at every subsequent layer.",
+    "revision": "b669c270a762de9d41ecd4fc795ff03493a48980",
+    "sha256": "1ac3efad926e7b6a6e73afceedbf078a2acc5b892e6dc3b2065f798bd64d0989"
+  },
+  "source_digest": "1ac3efad926e7b6a6e73afceedbf078a2acc5b892e6dc3b2065f798bd64d0989",
+  "sources": {
+    "README.md": {
+      "sha256": "1ac3efad926e7b6a6e73afceedbf078a2acc5b892e6dc3b2065f798bd64d0989"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Data.Set.Card\n\n/-- Decimal digits in their printed order, compared by deletion of digits. -/\ndef krehDigitSubseq (a b : ℕ) : Prop :=\n  ((Nat.digits 10 a).reverse).Sublist ((Nat.digits 10 b).reverse)\n\n/-- The members of M minimal in the decimal digit order. -/\ndef krehMinimal (M : Set ℕ) : Set ℕ :=\n  {a | a ∈ M ∧ ∀ b ∈ M, krehDigitSubseq b a → b = a}\n\n/-- The remainder after removing the first k minimal layers. -/\ndef krehPeel (M : Set ℕ) : ℕ → Set ℕ\n  | 0 => M\n  | k + 1 => krehPeel M k \\ krehMinimal (krehPeel M k)\n\n/-- The number of elements in the current minimal layer. -/\nnoncomputable def krehEta (M : Set ℕ) (k : ℕ) : ℕ :=\n  (krehMinimal (krehPeel M k)).ncard\n\n/-- The divergence assertion of Kreh's Conjecture 18. -/\ndef wishpool_target_prop : Prop :=\n  ∀ M : Set ℕ, (∀ n ∈ M, 0 < n) → M.Infinite → krehEta M 0 < krehEta M 1 →\n    ∀ B : ℕ, ∃ N : ℕ, ∀ k : ℕ, N ≤ k → B ≤ krehEta M k\n",
+    "state": "preparing",
+    "target_digest": "9e778ab839f7d75e17821942d5a8d6b51b403adf794ab94e5708b6436c2a31db"
+  },
+  "target_id": "proposition"
+}
